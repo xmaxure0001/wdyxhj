@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文兜游戏合集</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="main-container">
+        <header class="page-header">
+            <h1 class="page-title">🎮 文兜游戏合集</h1>
+            <p class="page-subtitle">选择你喜欢的游戏开始挑战</p>
+        </header>
+
+        <div class="game-selector">
+            <button id="tetris-btn" class="game-switch-btn">
+                <span class="btn-icon">🧱</span>
+                <span class="btn-text">俄罗斯方块</span>
+            </button>
+            <button id="match-btn" class="game-switch-btn">
+                <span class="btn-icon">🎴</span>
+                <span class="btn-text">连连看</span>
+            </button>
+            <button id="minesweeper-btn" class="game-switch-btn">
+                <span class="btn-icon">💣</span>
+                <span class="btn-text">扫雷</span>
+            </button>
+            <button id="maze-btn" class="game-switch-btn">
+                <span class="btn-icon">🌀</span>
+                <span class="btn-text">迷宫</span>
+            </button>
+            <button id="snake-btn" class="game-switch-btn">
+                <span class="btn-icon">🐍</span>
+                <span class="btn-text">贪吃蛇</span>
+            </button>
+            <button id="2048-btn" class="game-switch-btn">
+                <span class="btn-icon">🎯</span>
+                <span class="btn-text">2048</span>
+            </button>
+            <button id="sokoban-btn" class="game-switch-btn">
+                <span class="btn-icon">📦</span>
+                <span class="btn-text">推箱子</span>
+            </button>
+            <button id="breakout-btn" class="game-switch-btn">
+                <span class="btn-icon">🧱</span>
+                <span class="btn-text">打砖块</span>
+            </button>
+            <button id="gomoku-btn" class="game-switch-btn">
+                <span class="btn-icon">⚫</span>
+                <span class="btn-text">五子棋</span>
+            </button>
+            <button id="plane-btn" class="game-switch-btn">
+                <span class="btn-icon">✈️</span>
+                <span class="btn-text">飞机大战</span>
+            </button>
+            <button id="catch-btn" class="game-switch-btn">
+                <span class="btn-icon">🍎</span>
+                <span class="btn-text">接水果</span>
+            </button>
+            <button id="crush-btn" class="game-switch-btn">
+                <span class="btn-icon">💎</span>
+                <span class="btn-text">消消乐</span>
+            </button>
+            <button id="fruit-slice-btn" class="game-switch-btn">
+                <span class="btn-icon">🔪</span>
+                <span class="btn-text">切水果</span>
+            </button>
+            <button id="sudoku-btn" class="game-switch-btn">
+                <span class="btn-icon">🔢</span>
+                <span class="btn-text">数独</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 游戏弹窗容器 -->
+    <div class="game-modal" id="game-modal">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-content" id="modal-content">
+            <button class="modal-close" id="modal-close">✕</button>
+            
+            <!-- 俄罗斯方块游戏 -->
+            <div class="game-container" id="tetris-game" style="display: none;">
+                <div class="game-header">
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-content">
+                            <div class="stat-label">得分</div>
+                            <div class="stat-value" id="score">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-content">
+                            <div class="stat-label">等级</div>
+                            <div class="stat-value" id="level">1</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📏</div>
+                        <div class="stat-content">
+                            <div class="stat-label">行数</div>
+                            <div class="stat-value" id="lines">0</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-area">
+                    <canvas id="gameCanvas"></canvas>
+                    <div class="side-panel">
+                        <div class="next-piece-container">
+                            <h3 class="panel-title">下一个方块</h3>
+                            <canvas id="nextCanvas"></canvas>
+                        </div>
+                        <div class="button-group">
+                            <button id="restart-btn" class="game-btn restart-btn">
+                                <span>▶️</span> 开始游戏
+                            </button>
+                            <button id="pause-btn" class="game-btn pause-btn">
+                                <span>⏸️</span> 暂停
+                            </button>
+                        </div>
+                        <div class="controls-info">
+                            <h4>游戏操作</h4>
+                            <div class="control-item">
+                                <span class="key">← →</span>
+                                <span class="action">左右移动</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="key">↓</span>
+                                <span class="action">加速下落</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="key">↑</span>
+                                <span class="action">旋转方块</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="key">空格</span>
+                                <span class="action">快速下落</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 连连看游戏 -->
+            <div class="game-container" id="match-game" style="display: none;">
+                <div class="game-header">
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-content">
+                            <div class="stat-label">剩余对数</div>
+                            <div class="stat-value" id="match-pairs">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-content">
+                            <div class="stat-label">用时</div>
+                            <div class="stat-value"><span id="match-timer">0</span>s</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-content">
+                            <div class="stat-label">得分</div>
+                            <div class="stat-value" id="match-score">0</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-main-area">
+                    <div class="match-wrapper">
+                        <div class="match-board" id="match-board"></div>
+                    </div>
+                    
+                    <div class="game-sidebar">
+                        <div class="button-group">
+                            <button id="match-restart-btn" class="game-btn restart-btn">
+                                <span>🔄</span> 重新开始
+                            </button>
+                            <button id="match-hint-btn" class="game-btn pause-btn">
+                                <span>💡</span> 提示
+                            </button>
+                        </div>
+                        <div class="controls-info">
+                            <h4>游戏规则</h4>
+                            <div class="control-item">
+                                <span class="key">点击</span>
+                                <span class="action">选择方块</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="key">连线</span>
+                                <span class="action">最多3个转角</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 扫雷游戏 -->
+            <div class="game-container" id="minesweeper-game" style="display: none;">
+                <div class="game-header">
+                    <div class="stat-card">
+                        <div class="stat-icon">💣</div>
+                        <div class="stat-content">
+                            <div class="stat-label">剩余地雷</div>
+                            <div class="stat-value" id="mines-left">10</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-content">
+                            <div class="stat-label">用时</div>
+                            <div class="stat-value"><span id="timer">0</span>s</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-content">
+                            <div class="stat-label">难度</div>
+                            <select id="difficulty-select" class="difficulty-select">
+                                <option value="easy">简单</option>
+                                <option value="medium">中等</option>
+                                <option value="hard">困难</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-main-area">
+                    <div class="minesweeper-wrapper">
+                        <div class="minesweeper-board" id="minesweeper-board"></div>
+                    </div>
+                    
+                    <div class="game-sidebar">
+                        <div class="button-group">
+                            <button id="minesweeper-restart-btn" class="game-btn restart-btn">
+                                <span>🔄</span> 重新开始
+                            </button>
+                        </div>
+                        <div class="controls-info">
+                            <h4>游戏操作</h4>
+                            <div class="control-item">
+                                <span class="key">左键</span>
+                                <span class="action">翻开格子</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="key">右键</span>
+                                <span class="action">标记地雷</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 迷宫游戏 -->
+            <div class="game-container" id="maze-game" style="display: none;">
+                <div class="game-header">
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-content">
+                            <div class="stat-label">步数</div>
+                            <div class="stat-value" id="maze-steps">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-content">
+                            <div class="stat-label">用时</div>
+                            <div class="stat-value"><span id="maze-timer">0</span>s</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🌀</div>
+                        <div class="stat-content">
+                            <div class="stat-label">难度</div>
+                            <select id="maze-difficulty" class="difficulty-select">
+                                <option value="15">简单</option>
+                                <option value="21" selected>中等</option>
+                                <option value="31">困难</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-main-area">
+                    <div class="maze-wrapper">
+                        <canvas id="maze-canvas"></canvas>
+                    </div>
+                    
+                    <div class="game-sidebar">
+                        <div class="button-group">
+                            <button id="maze-restart-btn" class="game-btn restart-btn">
+                                <span>🔄</span> 重新开始
+                            </button>
+                        </div>
+                        <div class="controls-info">
+                            <h4>游戏操作</h4>
+                            <div class="control-item">
+                                <span class="key">方向键</span>
+                                <span class="action">移动</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="action">到达终点获胜</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 贪吃蛇游戏 -->
+            <div class="game-container" id="snake-game" style="display: none;">
+                <div class="game-header">
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-content">
+                            <div class="stat-label">得分</div>
+                            <div class="stat-value" id="snake-score">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📏</div>
+                        <div class="stat-content">
+                            <div class="stat-label">长度</div>
+                            <div class="stat-value" id="snake-length">3</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⚡</div>
+                        <div class="stat-content">
+                            <div class="stat-label">速度</div>
+                            <div class="stat-value" id="snake-speed">1</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-main-area">
+                    <div class="canvas-wrapper">
+                        <canvas id="snake-canvas"></canvas>
+                    </div>
+                    
+                    <div class="game-sidebar">
+                        <div class="button-group">
+                            <button id="snake-restart-btn" class="game-btn restart-btn">
+                                <span>🔄</span> 重新开始
+                            </button>
+                        </div>
+                        <div class="controls-info">
+                            <h4>游戏操作</h4>
+                            <div class="control-item">
+                                <span class="key">方向键</span>
+                                <span class="action">控制方向</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="action">吃食物得分</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2048游戏 -->
+            <div class="game-container" id="2048-game" style="display: none;">
+                <div class="game-header">
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-content">
+                            <div class="stat-label">得分</div>
+                            <div class="stat-value" id="2048-score">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-content">
+                            <div class="stat-label">最高分</div>
+                            <div class="stat-value" id="2048-best">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔢</div>
+                        <div class="stat-content">
+                            <div class="stat-label">最大数字</div>
+                            <div class="stat-value" id="2048-max">2</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-main-area">
+                    <div class="game-2048-wrapper">
+                        <div class="game-2048-board" id="2048-board"></div>
+                    </div>
+                    
+                    <div class="game-sidebar">
+                        <div class="button-group">
+                            <button id="2048-restart-btn" class="game-btn restart-btn">
+                                <span>🔄</span> 重新开始
+                            </button>
+                        </div>
+                        <div class="controls-info">
+                            <h4>游戏操作</h4>
+                            <div class="control-item">
+                                <span class="key">方向键</span>
+                                <span class="action">移动方块</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="action">合并相同数字</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 推箱子游戏 -->
+            <div class="game-container" id="sokoban-game" style="display: none;">
+                <div class="game-header">
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-content">
+                            <div class="stat-label">关卡</div>
+                            <div class="stat-value" id="sokoban-level">1</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👣</div>
+                        <div class="stat-content">
+                            <div class="stat-label">步数</div>
+                            <div class="stat-value" id="sokoban-steps">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📦</div>
+                        <div class="stat-content">
+                            <div class="stat-label">剩余箱子</div>
+                            <div class="stat-value" id="sokoban-boxes">0</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-main-area">
+                    <div class="canvas-wrapper">
+                        <canvas id="sokoban-canvas"></canvas>
+                    </div>
+                    
+                    <div class="game-sidebar">
+                        <div class="button-group">
+                            <button id="sokoban-restart-btn" class="game-btn restart-btn">
+                                <span>🔄</span> 重新开始
+                            </button>
+                            <button id="sokoban-undo-btn" class="game-btn pause-btn">
+                                <span>↩️</span> 撤销
+                            </button>
+                        </div>
+                        <div class="controls-info">
+                            <h4>游戏操作</h4>
+                            <div class="control-item">
+                                <span class="key">方向键</span>
+                                <span class="action">移动</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="action">推箱子到目标点</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 打砖块游戏 -->
+            <div class="game-container" id="breakout-game" style="display: none;">
+                <div class="game-header">
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-content">
+                            <div class="stat-label">得分</div>
+                            <div class="stat-value" id="breakout-score">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">❤️</div>
+                        <div class="stat-content">
+                            <div class="stat-label">生命</div>
+                            <div class="stat-value" id="breakout-lives">3</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-content">
+                            <div class="stat-label">关卡</div>
+                            <div class="stat-value" id="breakout-level">1</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-main-area">
+                    <div class="canvas-wrapper">
+                        <canvas id="breakout-canvas"></canvas>
+                    </div>
+                    
+                    <div class="game-sidebar">
+                        <div class="button-group">
+                            <button id="breakout-start-btn" class="game-btn restart-btn">
+                                <span>▶️</span> 开始游戏
+                            </button>
+                        </div>
+                        <div class="controls-info">
+                            <h4>游戏操作</h4>
+                            <div class="control-item">
+                                <span class="key">← →</span>
+                                <span class="action">移动挡板</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="key">空格</span>
+                                <span class="action">发射球</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 五子棋游戏 -->
+            <div class="game-container" id="gomoku-game" style="display: none;">
+                <div class="game-header">
+                    <div class="stat-card">
+                        <div class="stat-icon">⚫</div>
+                        <div class="stat-content">
+                            <div class="stat-label">当前玩家</div>
+                            <div class="stat-value" id="gomoku-player">黑方</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-content">
+                            <div class="stat-label">黑方胜</div>
+                            <div class="stat-value" id="gomoku-black-wins">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-content">
+                            <div class="stat-label">白方胜</div>
+                            <div class="stat-value" id="gomoku-white-wins">0</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-main-area">
+                    <div class="canvas-wrapper">
+                        <canvas id="gomoku-canvas"></canvas>
+                    </div>
+                    
+                    <div class="game-sidebar">
+                        <div class="button-group">
+                            <button id="gomoku-restart-btn" class="game-btn restart-btn">
+                                <span>🔄</span> 重新开始
+                            </button>
+                            <button id="gomoku-undo-btn" class="game-btn pause-btn">
+                                <span>↩️</span> 悔棋
+                            </button>
+                        </div>
+                        <div class="controls-info">
+                            <h4>游戏规则</h4>
+                            <div class="control-item">
+                                <span class="key">点击</span>
+                                <span class="action">落子</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="action">五子连珠获胜</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 飞机大战游戏 -->
+            <div class="game-container" id="plane-game" style="display: none;">
+                <div class="game-header">
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-content">
+                            <div class="stat-label">得分</div>
+                            <div class="stat-value" id="plane-score">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">❤️</div>
+                        <div class="stat-content">
+                            <div class="stat-label">生命</div>
+                            <div class="stat-value" id="plane-lives">3</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💥</div>
+                        <div class="stat-content">
+                            <div class="stat-label">击毁</div>
+                            <div class="stat-value" id="plane-kills">0</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-main-area">
+                    <div class="canvas-wrapper">
+                        <canvas id="plane-canvas"></canvas>
+                    </div>
+                    
+                    <div class="game-sidebar">
+                        <div class="button-group">
+                            <button id="plane-start-btn" class="game-btn restart-btn">
+                                <span>▶️</span> 开始游戏
+                            </button>
+                        </div>
+                        <div class="controls-info">
+                            <h4>游戏操作</h4>
+                            <div class="control-item">
+                                <span class="key">方向键</span>
+                                <span class="action">移动飞机</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="key">空格</span>
+                                <span class="action">发射子弹</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 接水果游戏 -->
+            <div class="game-container" id="catch-game" style="display: none;">
+                <div class="game-header">
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-content">
+                            <div class="stat-label">得分</div>
+                            <div class="stat-value" id="catch-score">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">❤️</div>
+                        <div class="stat-content">
+                            <div class="stat-label">生命</div>
+                            <div class="stat-value" id="catch-lives">3</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-content">
+                            <div class="stat-label">用时</div>
+                            <div class="stat-value"><span id="catch-timer">0</span>s</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-main-area">
+                    <div class="canvas-wrapper">
+                        <canvas id="catch-canvas"></canvas>
+                    </div>
+                    
+                    <div class="game-sidebar">
+                        <div class="button-group">
+                            <button id="catch-start-btn" class="game-btn restart-btn">
+                                <span>▶️</span> 开始游戏
+                            </button>
+                        </div>
+                        <div class="controls-info">
+                            <h4>游戏操作</h4>
+                            <div class="control-item">
+                                <span class="key">← →</span>
+                                <span class="action">移动篮子</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="action">接住好水果</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 消消乐游戏 -->
+            <div class="game-container" id="crush-game" style="display: none;">
+                <div class="game-header">
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-content">
+                            <div class="stat-label">得分</div>
+                            <div class="stat-value" id="crush-score">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-content">
+                            <div class="stat-label">目标</div>
+                            <div class="stat-value" id="crush-target">1000</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔄</div>
+                        <div class="stat-content">
+                            <div class="stat-label">剩余步数</div>
+                            <div class="stat-value" id="crush-moves">30</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-main-area">
+                    <div class="crush-wrapper">
+                        <div class="crush-board" id="crush-board"></div>
+                    </div>
+                    
+                    <div class="game-sidebar">
+                        <div class="button-group">
+                            <button id="crush-restart-btn" class="game-btn restart-btn">
+                                <span>🔄</span> 重新开始
+                            </button>
+                            <button id="crush-hint-btn" class="game-btn pause-btn">
+                                <span>💡</span> 提示
+                            </button>
+                        </div>
+                        <div class="controls-info">
+                            <h4>游戏规则</h4>
+                            <div class="control-item">
+                                <span class="key">点击</span>
+                                <span class="action">选择宝石</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="key">交换</span>
+                                <span class="action">相邻宝石</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="action">三连消除得分</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="action">连击有额外加分</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 切水果游戏 -->
+            <div class="game-container" id="fruit-slice-game" style="display: none;">
+                <div class="game-header">
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-content">
+                            <div class="stat-label">得分</div>
+                            <div class="stat-value" id="slice-score">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">❤️</div>
+                        <div class="stat-content">
+                            <div class="stat-label">生命</div>
+                            <div class="stat-value" id="slice-lives">3</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔥</div>
+                        <div class="stat-content">
+                            <div class="stat-label">连击</div>
+                            <div class="stat-value" id="slice-combo">0</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-main-area">
+                    <div class="fruit-slice-wrapper">
+                        <canvas id="fruit-slice-canvas" width="600" height="500"></canvas>
+                    </div>
+                    
+                    <div class="game-sidebar">
+                        <div class="button-group">
+                            <button id="slice-start-btn" class="game-btn start-btn">
+                                <span>▶️</span> 开始游戏
+                            </button>
+                            <button id="slice-restart-btn" class="game-btn restart-btn">
+                                <span>🔄</span> 重新开始
+                            </button>
+                        </div>
+                        <div class="controls-info">
+                            <h4>游戏规则</h4>
+                            <div class="control-item">
+                                <span class="key">鼠标</span>
+                                <span class="action">滑动切水果</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="action">切中水果得分</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="action">避开炸弹💣</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="action">漏掉水果扣生命</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 数独游戏 -->
+            <div class="game-container" id="sudoku-game" style="display: none;">
+                <div class="game-header">
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-content">
+                            <div class="stat-label">时间</div>
+                            <div class="stat-value" id="sudoku-time">00:00</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-content">
+                            <div class="stat-label">难度</div>
+                            <div class="stat-value" id="sudoku-difficulty">简单</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <div class="stat-label">完成度</div>
+                            <div class="stat-value" id="sudoku-progress">0%</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-main-area">
+                    <div class="sudoku-wrapper">
+                        <div class="sudoku-board" id="sudoku-board"></div>
+                    </div>
+                    
+                    <div class="game-sidebar">
+                        <div class="button-group">
+                            <button id="sudoku-new-easy" class="game-btn start-btn">
+                                <span>😊</span> 简单
+                            </button>
+                            <button id="sudoku-new-medium" class="game-btn pause-btn">
+                                <span>🤔</span> 中等
+                            </button>
+                            <button id="sudoku-new-hard" class="game-btn restart-btn">
+                                <span>😤</span> 困难
+                            </button>
+                        </div>
+                        <div class="sudoku-numbers">
+                            <h4>选择数字</h4>
+                            <div class="number-pad" id="sudoku-numbers">
+                                <button class="num-btn" data-num="1">1</button>
+                                <button class="num-btn" data-num="2">2</button>
+                                <button class="num-btn" data-num="3">3</button>
+                                <button class="num-btn" data-num="4">4</button>
+                                <button class="num-btn" data-num="5">5</button>
+                                <button class="num-btn" data-num="6">6</button>
+                                <button class="num-btn" data-num="7">7</button>
+                                <button class="num-btn" data-num="8">8</button>
+                                <button class="num-btn" data-num="9">9</button>
+                                <button class="num-btn clear-btn" data-num="0">清除</button>
+                            </div>
+                        </div>
+                        <div class="controls-info">
+                            <h4>游戏规则</h4>
+                            <div class="control-item">
+                                <span class="action">每行1-9不重复</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="action">每列1-9不重复</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="action">每宫1-9不重复</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
